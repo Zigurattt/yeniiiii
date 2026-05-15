@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="31" time="382.137" timestamp="2026-05-15T17:49:32.303618+00:00" hostname="agent-env-241466f8-7d80-4948-9c4e-c7516b9212ff"><testcase classname="tests.test_avukatimdan" name="test_health" time="14.751" /><testcase classname="tests.test_avukatimdan.TestAuth" name="test_register_client" time="0.381" /><testcase classname="tests.test_avukatimdan.TestAuth" name="test_register_lawyer" time="0.284" /><testcase classname="tests.test_avukatimdan.TestAuth" name="test_login_seeded_lawyer" time="0.278" /><testcase classname="tests.test_avukatimdan.TestLawyers" name="test_list_lawyers_public" time="0.063" /><testcase classname="tests.test_avukatimdan.TestCases" name="test_create_case_lawyer" time="0.061" /><testcase classname="tests.test_avukatimdan.TestCases" name="test_list_my_cases" time="0.066" /><testcase classname="tests.test_avukatimdan.TestCases" name="test_get_case_by_id" time="0.060" /><testcase classname="tests.test_avukatimdan.TestCases" name="test_patch_case" time="0.106" /><testcase classname="tests.test_avukatimdan.TestVerification" name="test_submit_verification" time="0.070" /><testcase classname="tests.test_avukatimdan.TestVerification" name="test_get_my_verification" time="0.063" /><testcase classname="tests.test_avukatimdan.TestTwoFA" name="test_enable_2fa" time="0.062" /><testcase classname="tests.test_avukatimdan.TestTwoFA" name="test_verify_2fa" time="0.055"><failure message="AssertionError: Internal Server Error&#10;assert 500 == 200&#10; +  where 500 = &lt;Response [500]&gt;.status_code">tests/test_avukatimdan.py:178: in test_verify_2fa
+    assert r.status_code == 200, r.text
+E   AssertionError: Internal Server Error
+E   assert 500 == 200
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="tests.test_avukatimdan.TestTwoFA" name="test_status_2fa" time="0.070"><failure message="assert False is True">tests/test_avukatimdan.py:185: in test_status_2fa
+    assert r.json()["two_factor_enabled"] is True
+E   assert False is True</failure></testcase><testcase classname="tests.test_avukatimdan.TestTwoFA" name="test_disable_2fa" time="0.055" /><testcase classname="tests.test_avukatimdan.TestAdmin" name="test_admin_requires_key" time="0.057" /><testcase classname="tests.test_avukatimdan.TestAdmin" name="test_admin_stats" time="0.054" /><testcase classname="tests.test_avukatimdan.TestAdmin" name="test_admin_list_pending_verifications" time="0.054" /><testcase classname="tests.test_avukatimdan.TestAdmin" name="test_admin_decide_approve" time="0.056" /><testcase classname="tests.test_avukatimdan" name="test_subscription_packages" time="0.055" /><testcase classname="tests.test_avukatimdan.TestIyzico" name="test_initialize_checkout" time="1.032"><failure message="AssertionError: {&quot;detail&quot;:&quot;email hatalı format ile gönderilmiştir&quot;}&#10;assert 400 == 200&#10; +  where 400 = &lt;Response [400]&gt;.status_code">tests/test_avukatimdan.py:248: in test_initialize_checkout
+    assert r.status_code == 200, r.text
+E   AssertionError: {"detail":"email hatalı format ile gönderilmiştir"}
+E   assert 400 == 200
+E    +  where 400 = &lt;Response [400]&gt;.status_code</failure></testcase><testcase classname="tests.test_avukatimdan.TestIyzico" name="test_callback_html" time="0.056" /><testcase classname="tests.test_avukatimdan.TestAI" name="test_ai_templates" time="0.060" /><testcase classname="tests.test_avukatimdan.TestAI" name="test_ai_petition" time="60.060"><failure message="AssertionError: The preview environment is not responding. It may be starting up.&#10;  &#10;assert 502 == 200&#10; +  where 502 = &lt;Response [502]&gt;.status_code">tests/test_avukatimdan.py:277: in test_ai_petition
+    assert r.status_code == 200, r.text
+E   AssertionError: The preview environment is not responding. It may be starting up.
+E     
+E   assert 502 == 200
+E    +  where 502 = &lt;Response [502]&gt;.status_code</failure></testcase><testcase classname="tests.test_avukatimdan.TestAI" name="test_ai_chat" time="60.143"><failure message="AssertionError: The preview environment is not responding. It may be starting up.&#10;  &#10;assert 502 == 200&#10; +  where 502 = &lt;Response [502]&gt;.status_code">tests/test_avukatimdan.py:289: in test_ai_chat
+    assert r1.status_code == 200, r1.text
+E   AssertionError: The preview environment is not responding. It may be starting up.
+E     
+E   assert 502 == 200
+E    +  where 502 = &lt;Response [502]&gt;.status_code</failure></testcase><testcase classname="tests.test_avukatimdan.TestAI" name="test_ai_case_law" time="60.127"><failure message="AssertionError: The preview environment is not responding. It may be starting up.&#10;  &#10;assert 502 == 200&#10; +  where 502 = &lt;Response [502]&gt;.status_code">tests/test_avukatimdan.py:304: in test_ai_case_law
+    assert r.status_code == 200, r.text
+E   AssertionError: The preview environment is not responding. It may be starting up.
+E     
+E   assert 502 == 200
+E    +  where 502 = &lt;Response [502]&gt;.status_code</failure></testcase><testcase classname="tests.test_avukatimdan.TestAI" name="test_ai_contract_analysis" time="60.130"><failure message="AssertionError: The preview environment is not responding. It may be starting up.&#10;  &#10;assert 502 == 200&#10; +  where 502 = &lt;Response [502]&gt;.status_code">tests/test_avukatimdan.py:312: in test_ai_contract_analysis
+    assert r.status_code == 200, r.text
+E   AssertionError: The preview environment is not responding. It may be starting up.
+E     
+E   assert 502 == 200
+E    +  where 502 = &lt;Response [502]&gt;.status_code</failure></testcase><testcase classname="tests.test_avukatimdan" name="test_lawyer_earnings" time="60.158"><failure message="AssertionError: The preview environment is not responding. It may be starting up.&#10;  &#10;assert 502 == 200&#10; +  where 502 = &lt;Response [502]&gt;.status_code">tests/test_avukatimdan.py:320: in test_lawyer_earnings
+    assert r.status_code == 200, r.text
+E   AssertionError: The preview environment is not responding. It may be starting up.
+E     
+E   assert 502 == 200
+E    +  where 502 = &lt;Response [502]&gt;.status_code</failure></testcase><testcase classname="tests.test_avukatimdan" name="test_lawyer_earnings_forbids_client" time="60.154"><failure message="assert 502 == 403&#10; +  where 502 = &lt;Response [502]&gt;.status_code">tests/test_avukatimdan.py:329: in test_lawyer_earnings_forbids_client
+    assert r.status_code == 403
+E   assert 502 == 403
+E    +  where 502 = &lt;Response [502]&gt;.status_code</failure></testcase><testcase classname="tests.test_avukatimdan" name="test_demo_lawyer" time="3.301" /><testcase classname="tests.test_avukatimdan" name="test_demo_client" time="0.068" /></testsuite></testsuites>

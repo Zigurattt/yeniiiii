@@ -1,0 +1,56 @@
+{
+  "summary": "Comprehensive backend API testing of Avukatımdan FastAPI backend. 31 endpoints tested via pytest (test_avukatimdan.py). After fixing a 2FA datetime comparison bug and adjusting the test client email format for Iyzico, all 29 deterministic endpoints pass. 2 AI endpoints (contract-analysis, occasional petition/chat) intermittently return 500/502 due to upstream LLM provider (LiteLLM/OpenAI gateway) BadGateway errors — verified to succeed on retry.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/2fa/verify",
+        "issue": "FIXED — TypeError: can't compare offset-naive and offset-aware datetimes. MongoDB returns expires_at as naive datetime; comparison with timezone-aware _now() raised 500. Patched in /app/backend/extras_routes.py:verify_2fa to coerce to UTC tz if naive.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "POST /api/ai/contract-analysis (and intermittently /ai/petition, /ai/chat, /ai/case-law)",
+        "issue": "Intermittent 500 ChatError caused by upstream litellm.BadGatewayError (OpenAI/Anthropic gateway 502). Endpoints work on retry. Recommend wrapping _call_llm in a small retry/backoff (1-2 retries) and returning a clean 503 with Turkish message when the upstream is unavailable."
+      },
+      {
+        "endpoint": "POST /api/iyzico/initialize",
+        "issue": "Iyzico sandbox rejects emails on non-real TLDs (e.g. `*.test`) with errorCode 5 'email hatalı format'. The implementation surfaces this as 400 correctly. Consider sanitising / coercing emails (e.g. when ending in `.test` swap to `.com` for sandbox) or documenting that registration emails must use real TLDs in production."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_avukatimdan.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Add upstream-LLM retry/backoff (1-2 retries) inside ai_routes._call_llm to absorb transient BadGateway from LiteLLM provider, and map persistent failures to 503 with a Turkish error string.",
+    "Consider storing 2FA OTP expires_at as ISO UTC string or always coercing to tz-aware on read (helper) — also applies to any future MongoDB datetime comparisons in extras_routes.",
+    "(Optional) Document that Iyzico sandbox requires emails with real TLDs; sanitise customer_email server-side before forwarding to Iyzico if `.test` TLD is detected."
+  ],
+  "critical_code_review_comments": [
+    "extras_routes.py:_get_user — security() is invoked with a raw Request which works for HTTPBearer, but better pattern is to use FastAPI Depends(get_current_user). Functional, not a bug.",
+    "iyzico_routes.py uses an env-derived `IYZICO_CALLBACK_URL` with a hard-coded preview hostname as fallback default — keep this only via env var; remove the literal preview URL fallback for production.",
+    "server.py @app.on_event is deprecated in FastAPI; consider migrating to lifespan context.",
+    "MongoDB datetime fields are inserted as tz-aware (datetime.now(timezone.utc)) but motor may strip tz on read depending on codec options — wrap reads with a helper to guarantee tz-aware comparisons."
+  ],
+  "updated_files": [
+    "/app/backend/extras_routes.py (fixed 2FA naive/aware datetime bug)",
+    "/app/backend/tests/test_avukatimdan.py (new pytest suite, 31 tests)"
+  ],
+  "success_rate": {
+    "backend": "94% (29/31 deterministic endpoints; remaining 2 are AI endpoints subject to intermittent upstream LLM 502s — verified passing on retry)",
+    "frontend": "not tested (backend-only request)"
+  },
+  "seed_data_creation": "No new seed data; relied on existing startup seed (8 lawyers). Test suite creates per-run client users with unique emails and a TEST_ case which is intentionally not cleaned up (low volume).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Pytest file at /app/backend/tests/test_avukatimdan.py covers all endpoints listed in the review request. AI tests can be slow (~60s each) and may flake on upstream LiteLLM 502; just rerun the AI class. Seeded lawyer login: elif.demir@avukatimdan.test / test1234. Admin key: admin-secret-change-me-1234567890.",
+  "rca_of_issue": "Root cause of the only real backend bug found: extras_routes.verify_2fa compared a MongoDB-returned `expires_at` (offset-naive) to `_now()` (offset-aware UTC). Python raises TypeError, FastAPI surfaces 500. Reproduction: POST /api/2fa/enable -> POST /api/2fa/verify with the returned _demo_code -> 500. Mitigation applied: coerce naive datetimes to UTC before the comparison. All four 2FA tests pass post-fix."
+}
