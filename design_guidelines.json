@@ -1,0 +1,248 @@
+{
+  "theme": {
+    "archetype": "Archetype 4 (Swiss & High-Contrast)",
+    "mode": "light",
+    "description": "Professional, authoritative, yet modern Turkish legal marketplace. Uses striking contrasts, sharp typography, and a powerful red brand color to evoke trust and action."
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#DC2626",
+      "foreground": "#FFFFFF",
+      "light": "#FEE2E2",
+      "dark": "#991B1B"
+    },
+    "secondary": {
+      "DEFAULT": "#1E293B",
+      "foreground": "#FFFFFF",
+      "light": "#475569",
+      "dark": "#0F172A"
+    },
+    "background": {
+      "DEFAULT": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "elevated": "#FFFFFF"
+    },
+    "text": {
+      "DEFAULT": "#0F172A",
+      "muted": "#64748B",
+      "inverse": "#FFFFFF"
+    },
+    "semantic": {
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "error": "#EF4444",
+      "info": "#2563EB"
+    },
+    "border": {
+      "DEFAULT": "#E2E8F0",
+      "focus": "#DC2626"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "heading": "Clash Display, Cabinet Grotesk, or System-UI-Bold",
+      "body": "Inter, Roboto, or System-UI"
+    },
+    "scale": {
+      "h1": { "fontSize": 32, "lineHeight": 40, "fontWeight": "800", "letterSpacing": -0.5 },
+      "h2": { "fontSize": 24, "lineHeight": 32, "fontWeight": "700", "letterSpacing": -0.5 },
+      "h3": { "fontSize": 20, "lineHeight": 28, "fontWeight": "600", "letterSpacing": 0 },
+      "h4": { "fontSize": 18, "lineHeight": 28, "fontWeight": "600", "letterSpacing": 0 },
+      "body": { "fontSize": 16, "lineHeight": 24, "fontWeight": "400", "letterSpacing": 0 },
+      "bodySm": { "fontSize": 14, "lineHeight": 20, "fontWeight": "400", "letterSpacing": 0 },
+      "caption": { "fontSize": 12, "lineHeight": 16, "fontWeight": "500", "letterSpacing": 0.5, "textTransform": "uppercase" }
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "2xl": 48,
+    "3xl": 64,
+    "safeAreaBottom": 24,
+    "safeAreaTop": 44
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "backgroundColor": "primary.DEFAULT",
+        "borderRadius": 8,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center",
+        "justifyContent": "center"
+      },
+      "secondary": {
+        "backgroundColor": "background.surface",
+        "borderWidth": 1,
+        "borderColor": "border.DEFAULT",
+        "borderRadius": 8,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24
+      },
+      "activeOpacity": 0.8
+    },
+    "card": {
+      "backgroundColor": "background.surface",
+      "borderRadius": 12,
+      "padding": 16,
+      "borderWidth": 1,
+      "borderColor": "border.DEFAULT",
+      "shadowColor": "#000",
+      "shadowOffset": { "width": 0, "height": 2 },
+      "shadowOpacity": 0.05,
+      "shadowRadius": 8,
+      "elevation": 2
+    },
+    "input": {
+      "backgroundColor": "background.surface",
+      "borderWidth": 1,
+      "borderColor": "border.DEFAULT",
+      "borderRadius": 8,
+      "padding": 16,
+      "fontSize": 16,
+      "color": "text.DEFAULT"
+    },
+    "badge": {
+      "paddingVertical": 4,
+      "paddingHorizontal": 8,
+      "borderRadius": 9999,
+      "alignSelf": "flex-start",
+      "fontSize": 12,
+      "fontWeight": "600"
+    }
+  },
+  "navigation": {
+    "type": "bottom_tabs_with_stacks",
+    "lawyer_tabs": [
+      {
+        "name": "Genel Bakış",
+        "icon": "home",
+        "screens": ["Dashboard", "Notifications"]
+      },
+      {
+        "name": "Müvekkiller & Davalar",
+        "icon": "briefcase",
+        "screens": ["CaseList", "CaseDetail", "ClientList"]
+      },
+      {
+        "name": "Takvim & Talepler",
+        "icon": "calendar",
+        "screens": ["Appointments", "Requests", "Meetings"]
+      },
+      {
+        "name": "Araçlar",
+        "icon": "tool",
+        "screens": ["AITools", "PetitionGenerator", "Finance", "Earnings"]
+      },
+      {
+        "name": "Profil",
+        "icon": "user",
+        "screens": ["LawyerProfile", "Settings", "Help"]
+      }
+    ],
+    "client_tabs": [
+      {
+        "name": "Süreçlerim",
+        "icon": "home",
+        "screens": ["ClientDashboard", "ActiveCases"]
+      },
+      {
+        "name": "Avukat Bul",
+        "icon": "search",
+        "screens": ["LawyerSearch", "LawyerProfileDetail", "CreateRequest"]
+      },
+      {
+        "name": "Randevular",
+        "icon": "calendar",
+        "screens": ["ClientCalendar", "MyMeetings"]
+      },
+      {
+        "name": "Mesajlar",
+        "icon": "message-circle",
+        "screens": ["ChatList", "ChatRoom"]
+      },
+      {
+        "name": "Profil",
+        "icon": "user",
+        "screens": ["ClientProfile", "Payments", "Settings"]
+      }
+    ]
+  },
+  "layouts": {
+    "auth_screen": {
+      "layout": "FullScreen Stack",
+      "description": "Clean white background, large branding at top. Clear toggle for Client vs Lawyer login. Prominent Biometric (FaceID) login option."
+    },
+    "lawyer_dashboard": {
+      "layout": "ScrollView with Safe Area",
+      "description": "Bento-style layout. Top section: Quick stats (Income, Active Cases) using dense 2-column cards. Middle: Upcoming deadlines/hearings. Bottom: Action shortcuts (Create Case, Ask AI)."
+    },
+    "lawyer_search": {
+      "layout": "Sticky Search Header + FlatList",
+      "description": "Header contains search bar and horizontally scrolling filter chips (City, Specialization). Main content is a vertical list of Lawyer Cards with avatar, rating, and hourly rate."
+    },
+    "case_detail": {
+      "layout": "Tabs within Stack",
+      "description": "Top section: Case Title and Status Badge. Sub-navigation (Top Tabs): Overview, Documents, Messages, Timeline. Heavy use of whitespace to separate complex legal data."
+    },
+    "ai_tools": {
+      "layout": "Grid Menu",
+      "description": "2-column grid displaying available AI tools (Dilekçe, Emsal Karar). Each card has a subtle brand-tinted background (red-50) and bold icon."
+    }
+  },
+  "media": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGxlZ2FsJTIwanVzdGljZSUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3Nzg4NjU2Mzh8MA&ixlib=rb-4.1.0&q=85",
+        "category": "abstract_architecture",
+        "description": "Low angle photography of modern building. Use for onboarding screens or empty state backgrounds."
+      }
+    ],
+    "portraits": [
+      {
+        "url": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBsYXd5ZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3Nzg4NjU2Mzl8MA&ixlib=rb-4.1.0&q=85",
+        "category": "lawyer_male",
+        "description": "Male professional portrait. Use for Lawyer placeholder avatar."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1662104935883-e9dd0619eaba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBsYXd5ZXIlMjBwb3J0cmFpdHxlbnwwfHx8fDE3Nzg4NjU2Mzl8MA&ixlib=rb-4.1.0&q=85",
+        "category": "lawyer_female",
+        "description": "Female professional portrait. Use for Lawyer placeholder avatar."
+      }
+    ],
+    "meetings": [
+      {
+        "url": "https://images.unsplash.com/photo-1573164574572-cb89e39749b4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBvZmZpY2UlMjBidXNpbmVzcyUyMG1lZXRpbmd8ZW58MHx8fHwxNzc4ODY1NjM4fDA&ixlib=rb-4.1.0&q=85",
+        "category": "meeting_collaboration",
+        "description": "Group of people in meeting. Use for Consultation Request empty states or headers."
+      }
+    ]
+  },
+  "motion": {
+    "screenTransition": "Slide from Right (iOS default, mimic on Android)",
+    "modalTransition": "Slide from Bottom",
+    "interactions": {
+      "buttonPress": "Scale down to 0.98, opacity 0.9",
+      "listScroll": "Fluid with momentum",
+      "bottomSheet": "Spring physics for snap points"
+    }
+  },
+  "testing_rules": {
+    "mandatory_attributes": [
+      "All interactive elements MUST use testID (React Native) mapping to data-testid.",
+      "Buttons: testID='{role}-button'",
+      "Inputs: testID='{role}-input'",
+      "Tabs: testID='tab-{name}'"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use React Native styling patterns (StyleSheet, styled-components, or NativeWind if configured) conforming to these variables.",
+    "Implement the separate Bottom Tab Navigators (lawyer vs client) conditionally based on authenticated user role.",
+    "Prioritize Expo Router (v6) for nested stack navigation within tabs.",
+    "Mock AI features (Claude Sonnet 4.5) endpoints initially until Supabase/Backend is connected, but UI MUST reflect real interactions.",
+    "Ensure Iyzico payment happens via an in-app WebView component."
+  ]
+}
