@@ -74,9 +74,22 @@ export default function TabsLayout() {
         name="messages"
         options={{
           title: "Mesajlar",
+          href: isLawyer ? null : undefined,
           tabBarIcon: ({ color, size, focused }) => (
             <TabIcon focused={focused}>
               <Feather name="message-circle" size={size - 2} color={color} />
+            </TabIcon>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="panel"
+        options={{
+          title: "Panelim",
+          href: isLawyer ? undefined : null,
+          tabBarIcon: ({ color, size, focused }) => (
+            <TabIcon focused={focused}>
+              <Feather name="grid" size={size - 2} color={color} />
             </TabIcon>
           ),
         }}
