@@ -1,7 +1,56 @@
 # Avukatımdan – Product Requirements Document
 
 ## Vision
-Türkiye'nin en güvenilir avukat-müvekkil eşleştirme ve hukuk asistan platformu mobil uygulaması. Web tarafındaki Lovable projesi mobil React Native Expo uygulamasına dönüştürülmüştür.
+Türkiye'nin en güvenilir avukat-müvekkil eşleştirme ve hukuk asistan platformu mobil uygulaması. Web tarafındaki Lovable projesi mobil React Native Expo uygulamasına dönüştürülmüştür. Lovable'dan gelen 39.268 belge şablonu (41 hukuk alanı) backend üzerinden serve edilmektedir.
+
+## Tech Stack
+- **Frontend**: Expo SDK 54, React Native 0.81.5, expo-router 6, TypeScript
+- **Backend**: FastAPI (Python 3.11), Motor (MongoDB async), JWT auth
+- **AI**: Emergent LLM Key + Claude Sonnet 4.5 (`emergentintegrations` library)
+- **Payments**: Iyzico Sandbox (CheckoutForm hosted)
+- **Auth**: Custom JWT (Bearer token) + opsiyonel biometric (expo-local-authentication)
+- **Audio**: expo-av (hearing-listener kayıt)
+- **Storage**: Local MongoDB. Lovable Supabase seed sonrası DB layer Supabase'e geçecek.
+
+## Implemented Backend Endpoints
+**Auth** (existing): `/api/auth/register`, `/login`, `/me`, `/logout`
+**Discovery**: `/api/lawyers`, `/api/lawyer/stats`
+**Core**: `/api/appointments`, `/api/messages`, `/api/notifications`
+**AI** (Claude Sonnet 4.5, retry/backoff): `/api/ai/petition`, `/case-law`, `/contract-analysis`, `/academic-brief`, `/transcript-verify`, `/chat`, `/templates`
+**Iyzico**: `/api/iyzico/initialize`, `/retrieve`, `/callback`
+**Cases CRUD**: `/api/cases` (full CRUD)
+**Lawyer Workspace** (NEW): `/api/lawyer/clients`, `/api/lawyer/clients/{id}` (360° detail), `/api/lawyer/services` (CRUD), `/api/lawyer/hearings`, `/api/lawyer/availability` (GET+PUT), `/api/lawyer/earnings`
+**Templates Library** (NEW): `/api/templates-lib/index` (41 specs), `/specializations`, `/templates` (paginated, searchable), `/templates/{id}` — Backed by 39.268 lawyer templates from Lovable.
+**Verification**: `/api/verification/submit`, `/me`
+**2FA**: `/api/2fa/enable`, `/verify`, `/disable`, `/status`
+**Admin**: `/api/admin/stats`, `/verifications` (list, decide)
+**Subscriptions**: `/api/subscriptions/packages`, `/current`
+**Demo**: `/api/demo/data/{lawyer|client}`
+
+## Implemented Screens (frontend/app/)
+- **Auth**: `welcome.tsx` (with Demo button), `login.tsx`, `register.tsx`
+- **Tabs**: `(tabs)/home.tsx`, `search.tsx`, `appointments.tsx`, `messages.tsx`, `profile.tsx`
+- **Lawyer**: `lawyer/[id].tsx`, `book/[lawyerId].tsx`, `chat/[id].tsx`, `notifications.tsx`
+- **AI Tools**: `ai/index.tsx`, `petition.tsx`, `case-law.tsx`, `contract.tsx`, `transcript.tsx`, **`hearing-listener.tsx` (NEW – audio record + AI)**, `brief.tsx`, **`mediation.tsx` (NEW)**, `chat.tsx`, `templates.tsx` (41 specs browser), **`templates/[spec].tsx` (NEW – paginated 39k template browser)**
+- **Cases**: `cases/index.tsx`, `new.tsx`, `[id].tsx`
+- **Clients (NEW)**: `clients/index.tsx` (Müvekkillerim), `clients/[id].tsx` (Müvekkil 360°)
+- **Other (NEW)**: `services.tsx` (Hizmet Kataloğum, CRUD), `hearings.tsx` (Duruşmalar & Süreler), `availability.tsx` (Müsaitlik)
+- **Money**: `subscription.tsx`, `finance.tsx`, `checkout.tsx` (Iyzico WebView), `payments.tsx`
+- **Settings**: `verification.tsx`, `two-factor.tsx`, `admin.tsx`
+
+## Brand
+- Primary: `#7A1F2B` (Burgundy red), Cormorant Garamond + Inter typography.
+- Demo banner: profile sayfasında demo modunda kırmızı banner görüntülenir.
+
+## TODO (Supabase migration phase)
+- Supabase tables seed: `profiles`, `lawyers`, `appointments`, `messages`, `cases`, `case_listings`, `strategy_sessions`, `payment_plan_proposals`, `document_templates` (full content).
+- Swap MongoDB Motor calls to Supabase JS client in `src/api.ts`.
+- Full document wizard (6-step) once template `sections` JSON is available.
+- Google Calendar sync, Jitsi WebView integration.
+- Whisper STT for hearing-listener audio → transcript pipeline.
+- Real SMS/email OTP via Twilio/Resend.
+- TBB reklam yasağı filtresi (advertisingBan.ts portu).
+
 
 ## Tech Stack
 - **Frontend**: Expo SDK 54, React Native 0.81.5, expo-router 6, TypeScript

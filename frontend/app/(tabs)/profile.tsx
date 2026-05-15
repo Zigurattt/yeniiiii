@@ -34,9 +34,13 @@ export default function Profile() {
   const isLawyer = user?.role === "lawyer";
   const lawyerOnly: MenuItem[] = isLawyer
     ? [
+        { key: "clients", icon: "users", label: "Müvekkillerim", href: "/clients" },
         { key: "cases", icon: "folder", label: "Davalarım", href: "/cases" },
+        { key: "hearings", icon: "calendar", label: "Duruşmalar & Süreler", href: "/hearings" },
+        { key: "services", icon: "package", label: "Hizmet Kataloğum", href: "/services" },
+        { key: "availability", icon: "clock", label: "Müsaitlik", href: "/availability" },
         { key: "ai", icon: "cpu", label: "AI Hukuki Araçlar", href: "/ai" },
-        { key: "templates", icon: "layers", label: "Dilekçe Şablonları", href: "/ai/templates" },
+        { key: "templates", icon: "layers", label: "Dilekçe Şablonları (39k+)", href: "/ai/templates" },
         { key: "earnings", icon: "trending-up", label: "Gelir & Hakediş", href: "/finance" },
         { key: "subscription", icon: "package", label: "Abonelik & Paketler", href: "/subscription" },
         { key: "verification", icon: "shield", label: "Baro Sicil Doğrulama", href: "/verification", badge: user?.verified === false || (user as any)?.demo_mode ? "Gerekli" : undefined },

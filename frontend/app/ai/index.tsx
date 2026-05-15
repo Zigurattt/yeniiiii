@@ -45,11 +45,25 @@ const TOOLS: Tool[] = [
     href: "/ai/transcript",
   },
   {
+    id: "hearing-listener",
+    title: "Duruşma Dinleyici",
+    desc: "Duruşmayı kaydet, AI ile analiz et.",
+    icon: "mic",
+    href: "/ai/hearing-listener",
+  },
+  {
     id: "brief",
     title: "Akademik Bilgi Notu",
     desc: "Hukuki konularda akademik özet üret.",
     icon: "book-open",
     href: "/ai/brief",
+  },
+  {
+    id: "mediation",
+    title: "Arabuluculuk",
+    desc: "Uyuşmazlıklara AI destekli anlaşma taslağı.",
+    icon: "users",
+    href: "/ai/mediation",
   },
   {
     id: "chat",
@@ -61,7 +75,7 @@ const TOOLS: Tool[] = [
   {
     id: "templates",
     title: "Dilekçe Şablonları",
-    desc: "Hazır şablon kütüphanesini keşfet.",
+    desc: "39.000+ hazır şablonu keşfet (41 alan).",
     icon: "layers",
     href: "/ai/templates",
   },

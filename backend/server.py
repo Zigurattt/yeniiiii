@@ -771,6 +771,14 @@ api.include_router(sub_router)
 api.include_router(earn_router)
 api.include_router(demo_router)
 
+# Legal templates library (39k+ document templates)
+from templates_routes import router as templates_router  # noqa: E402
+api.include_router(templates_router)
+
+# Lawyer workspace (clients, services, hearings, availability)
+from lawyer_workspace import router as workspace_router  # noqa: E402
+api.include_router(workspace_router)
+
 app.include_router(api)
 app.add_middleware(
     CORSMiddleware,
