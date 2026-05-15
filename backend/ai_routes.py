@@ -47,9 +47,21 @@ def _new_chat(session_id: str, system: str = LEGAL_SYSTEM) -> LlmChat:
 
 
 async def _call_llm(prompt: str, system: Optional[str] = None) -> str:
-    chat = _new_chat(session_id=f"avk-{uuid.uuid4()}", system=system or LEGAL_SYSTEM)
-    msg = UserMessage(text=prompt)
-    return await chat.send_message(msg)
+    """Call LLM with simple retry/backoff to absorb transient upstream 502s."""
+    import asyncio
+    last_err: Optional[Exception] = None
+    for attempt in range(3):
+        try:
+            chat = _new_chat(session_id=f"avk-{uuid.uuid4()}", system=system or LEGAL_SYSTEM)
+            return await chat.send_message(UserMessage(text=prompt))
+        except Exception as e:  # noqa
+            last_err = e
+            msg = str(e).lower()
+            if "502" in msg or "bad gateway" in msg or "rate" in msg or "timeout" in msg:
+                await asyncio.sleep(1.5 * (attempt + 1))
+                continue
+            break
+    raise HTTPException(503, f"AI servisi geçici olarak kullanılamıyor: {last_err}")
 
 
 # ── Models ────────────────────────────────────────────────────────────────────

@@ -95,6 +95,12 @@ async def init_checkout(request: Request, payload: CheckoutInitRequest):
         for idx, item in enumerate(payload.items)
     ]
 
+    # Sanitise emails: Iyzico sandbox rejects .test/.local TLDs.
+    email = payload.customer_email.strip().lower()
+    if email.endswith(".test") or email.endswith(".local") or "@" not in email:
+        local = email.split("@", 1)[0] if "@" in email else "kullanici"
+        email = f"{local}@example.com"
+
     # Split full name
     name_parts = payload.customer_name.strip().split(" ", 1)
     first = name_parts[0]
@@ -115,7 +121,7 @@ async def init_checkout(request: Request, payload: CheckoutInitRequest):
             "name": first,
             "surname": last,
             "gsmNumber": payload.customer_phone,
-            "email": payload.customer_email,
+            "email": email,
             "identityNumber": "74300864791",  # sandbox dummy TC
             "registrationAddress": "Hizmet adresi",
             "city": "Istanbul",
